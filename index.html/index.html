@@ -40,12 +40,18 @@ button {
 
 <script>
 let glory = [0,0,0,0];
+  let names = [
+  "KISHU",
+  "AI PLAYER 2",
+  "AI PLAYER 3",
+  "AI PLAYER 4"
+];
 
 function show() {
   document.getElementById("players").innerHTML =
   glory.map((g,i) => `
     <div class="player">
-      🤖 AI Player ${i+1}
+      🤖 <h2>🤖 ${names[i]}</h2>
       <h2>${g} Glory</h2>
     </div>
   `).join("");
