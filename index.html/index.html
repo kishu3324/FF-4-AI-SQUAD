@@ -54,6 +54,11 @@ function show() {
       🤖 <h2>🤖 ${names[i]}</h2>
       <h2>${g} Glory</h2>
       <p>⭐ Level: ${Math.floor(g / 50) + 1}</p>
+      <p>🏆 Rank: ${
+  g >= 200 ? "DIAMOND" :
+  g >= 100 ? "PLATINUM" :
+  g >= 50 ? "GOLD" : "BRONZE"
+}</p>
     </div>
   `).join("");
 
