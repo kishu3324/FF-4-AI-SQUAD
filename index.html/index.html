@@ -35,12 +35,14 @@ button {
 
 <div id="players"></div>
 <h2 id="total">Total Glory: 0</h2>
+  <h3 id="matches">🏟️ Matches: 0</h3>
 
 <button onclick="play()">START SIMULATION</button>
   <button onclick="resetGlory()">RESET GLORY</button>
 
 <script>
 let glory = [0,0,0,0];
+  let matches = 0;
   let names = [
   "KISHU",
   "AI PLAYER 2",
@@ -68,11 +70,22 @@ function show() {
 }
 
 function play() {
-  function resetGlory() {
-  glory = [0,0,0,0];
+  glory = glory.map(g => g + Math.floor(Math.random()*10)+1);
+
+  matches++;
+  document.getElementById("matches").innerText =
+    "🏟️ Matches: " + matches;
+
   show();
 }
-  glory = glory.map(g => g + Math.floor(Math.random()*10)+1);
+
+function resetGlory() {
+  glory = [0,0,0,0];
+  matches = 0;
+
+  document.getElementById("matches").innerText =
+    "🏟️ Matches: 0";
+
   show();
 }
 
