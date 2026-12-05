@@ -37,6 +37,7 @@ button {
 <h2 id="total">Total Glory: 0</h2>
 
 <button onclick="play()">START SIMULATION</button>
+  <button onclick="resetGlory()">RESET GLORY</button>
 
 <script>
 let glory = [0,0,0,0];
@@ -67,6 +68,10 @@ function show() {
 }
 
 function play() {
+  function resetGlory() {
+  glory = [0,0,0,0];
+  show();
+}
   glory = glory.map(g => g + Math.floor(Math.random()*10)+1);
   show();
 }
