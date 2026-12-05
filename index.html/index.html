@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF AI Squad</title>
+<style>
+body {
+  background:#101827;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+.player {
+  background:#263449;
+  padding:20px;
+  margin:12px;
+  border-radius:15px;
+}
+button {
+  background:#ff5722;
+  color:white;
+  border:0;
+  padding:15px 25px;
+  border-radius:10px;
+  font-size:17px;
+}
+</style>
+</head>
+<body>
+
+<h1>🔥 FF AI SQUAD</h1>
+<h3>4 AI Player Glory Simulator</h3>
+
+<div id="players"></div>
+<h2 id="total">Total Glory: 0</h2>
+
+<button onclick="play()">START SIMULATION</button>
+
+<script>
+let glory = [0,0,0,0];
+
+function show() {
+  document.getElementById("players").innerHTML =
+  glory.map((g,i) => `
+    <div class="player">
+      🤖 AI Player ${i+1}
+      <h2>${g} Glory</h2>
+    </div>
+  `).join("");
+
+  document.getElementById("total").innerText =
+    "Total Glory: " + glory.reduce((a,b)=>a+b,0);
+}
+
+function play() {
+  glory = glory.map(g => g + Math.floor(Math.random()*10)+1);
+  show();
+}
+
+show();
+</script>
+</body>
+</html>
