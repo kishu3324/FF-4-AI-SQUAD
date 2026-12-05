@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF 4 AI Squad</title>
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 25px;
+    }
+    .player {
+      background: #1e293b;
+      padding: 15px;
+      margin: 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔥 FF 4 AI SQUAD</h1>
+  <p>Guild Glory Squad Simulator</p>
+
+  <div id="players"></div>
+
+  <script>
+    const players = [
+      "AI Player 1",
+      "AI Player 2",
+      "AI Player 3",
+      "AI Player 4"
+    ];
+
+    document.getElementById("players").innerHTML =
+      players.map((p, i) =>
+        `<div class="player">🤖 ${p}<br>Glory: 0</div>`
+      ).join("");
+  </script>
+</body>
+</html>
