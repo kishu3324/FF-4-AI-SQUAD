@@ -36,6 +36,8 @@ button {
 <div id="players"></div>
 <h2 id="total">Total Glory: 0</h2>
   <h3 id="matches">🏟️ Matches: 0</h3>
+<h2>🏆 TOP PLAYER</h2>
+<div id="leaderboard"></div>  
 
 <button onclick="play()">START SIMULATION</button>
   <button onclick="resetGlory()">RESET GLORY</button>
@@ -67,6 +69,14 @@ function show() {
 
   document.getElementById("total").innerText =
     "Total Glory: " + glory.reduce((a,b)=>a+b,0);
+  let ranking = glory
+  .map((g, i) => ({name: names[i], points: g}))
+  .sort((a, b) => b.points - a.points);
+
+document.getElementById("leaderboard").innerHTML =
+  ranking.map((p, i) =>
+    `<p>${i + 1}. ${p.name} — ${p.points} Glory</p>`
+  ).join("");
 }
 
 function play() {
